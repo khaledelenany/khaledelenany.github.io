@@ -1,0 +1,60 @@
+name: Build and deploy the archive
+
+# Rebuilds the whole site from the archive data on every push to main,
+# then publishes it to GitHub Pages. No build step to run by hand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Optional: only used to record image dimensions so pages do not jump while loading.
+      - name: Install Pillow (optional)
+        run: python3 -m pip install --quiet pillow || true
+
+      - name: Build the site
+        run: |
+          set -euo pipefail
+          if [ -n "$(find export -name 'posts*.html' -print -quit 2>/dev/null)" ] || \
+             [ -n "$(find export -name 'posts*.json' -print -quit 2>/dev/null)" ]; then
+            echo "Building from the Instagram export in export/"
+            python3 build.py --source export --out dist
+          else
+            echo "No export found, building from the sample dataset in data/"
+            python3 build.py --data data/sample-posts.json --out dist
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
