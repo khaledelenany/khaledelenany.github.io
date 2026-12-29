@@ -216,3 +216,22 @@ main {
   .rows time { flex-basis: 6.5rem; }
   .row-text { font-size: .9rem; }
 }
+
+/* ---------- draft banner (only rendered when build.py runs with --draft) ---------- */
+
+.draft-note {
+  background: #fdf3d8;
+  border-bottom: 1px solid #e8d49a;
+  color: #5c4413;
+  padding: .7rem 1.15rem;
+  text-align: center;
+}
+.draft-note p { margin: 0; }
+.draft-ar { font-size: .92rem; line-height: 1.6; }
+.draft-en {
+  font-size: .74rem;
+  letter-spacing: .01em;
+  color: #7a6229;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  margin-top: .15rem !important;
+}
