@@ -40,7 +40,9 @@ jobs:
             python3 build.py --source export --out dist
           else
             echo "No export found, building from the sample dataset in data/"
-            python3 build.py --data data/sample-posts.json --out dist
+            # --draft marks the placeholder site as a draft (banner + noindex).
+            # Remove this one flag, or add export/ with the real posts, to publish the clean site.
+            python3 build.py --data data/sample-posts.json --out dist --draft
           fi
 
       - uses: actions/configure-pages@v5
