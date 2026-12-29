@@ -61,6 +61,7 @@ DATE_FORMATS = [
 ]
 
 LAZY = True  # set from --no-lazy; off only for screenshot builds
+DRAFT = False  # set from --draft: adds the draft banner and a noindex tag to every page
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm"}
@@ -446,6 +447,13 @@ def normalize(raw_posts, copy_media, media_root_rel):
 def page_shell(site, root, title, body, description=""):
     full_title = "%s · %s" % (title, site["title_ar"]) if title else site["title_ar"]
     handle = site.get("handle") or ""
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if DRAFT else ""
+    banner = (
+        '<div class="draft-note" role="note">\n'
+        '  <p class="draft-ar">نسخة تجريبية · المنشورات هنا نماذج توضيحية، والأرشيف الحقيقي قيد الإضافة.</p>\n'
+        '  <p class="draft-en" dir="ltr" lang="en">Draft preview · these posts are placeholders while the real archive is being added.</p>\n'
+        '</div>\n'
+    ) if DRAFT else ""
     return """<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -455,10 +463,10 @@ def page_shell(site, root, title, body, description=""):
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="{root}assets/style.css">
+{robots}<link rel="stylesheet" href="{root}assets/style.css">
 </head>
 <body>
-<header class="site-head">
+{banner}<header class="site-head">
   <a class="brand" href="{root}index.html">
     <span class="brand-ar">{title_ar}</span>
     <span class="brand-en" dir="ltr" lang="en">{title_en}</span>
@@ -478,6 +486,8 @@ def page_shell(site, root, title, body, description=""):
 </body>
 </html>
 """.format(
+        robots=robots,
+        banner=banner,
         title=esc(full_title),
         description=esc(description),
         root=root,
@@ -677,13 +687,15 @@ def main():
     parser.add_argument("--out", default="dist", help="output directory")
     parser.add_argument("--handle", default="", help="instagram handle shown in the footer")
     parser.add_argument("--no-lazy", action="store_true", help="load every image eagerly (for screenshot builds)")
+    parser.add_argument("--draft", action="store_true", help="mark every page as a draft: banner plus noindex")
     args = parser.parse_args()
 
     if not args.source and not args.data:
         parser.error("give --source or --data")
 
-    global LAZY
+    global LAZY, DRAFT
     LAZY = not args.no_lazy
+    DRAFT = args.draft
 
     site, raw_posts = load_dataset(args)
     out_dir = os.path.abspath(args.out)
