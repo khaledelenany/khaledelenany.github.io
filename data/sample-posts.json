@@ -1,0 +1,76 @@
+{
+  "_note": "Sample dataset for the render preview. Captions are placeholder text, not real posts. Replace this file (or point build.py at the Instagram export with --source) once the archive export is downloaded.",
+  "site": {
+    "title_ar": "الأرشيف",
+    "title_en": "The Archive",
+    "tagline_ar": "منشورات متحفية، قطع أثرية، وحكايات من الشارع المصري — مرتّبة بالتاريخ.",
+    "tagline_en": "Museum notes, artefacts and street stories, kept in order.",
+    "handle": "khaledelenany.archive"
+  },
+  "posts": [
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE01/",
+      "shortcode": "SAMPLE01",
+      "date": "2024-11-18T19:40:00",
+      "caption_ar": "قناع توت عنخ آمون في المتحف المصري بالتحرير.\nالذهب ما زال لامعًا بعد أكثر من ثلاثة آلاف سنة، والتفاصيل على الجبهة تحكي قصة حماية الملك في رحلته.",
+      "caption_en": "Tutankhamun's mask at the Egyptian Museum in Tahrir. The gold still holds its light after more than three thousand years.",
+      "images": ["data/media/sample-01.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE02/",
+      "shortcode": "SAMPLE02",
+      "date": "2024-10-02T12:15:00",
+      "caption_ar": "مشهد من قاعة المومياوات: الضوء الخافت محسوب بحيث لا تتضرر الأقمشة، والزائر يمشي في صمت شبه كامل.",
+      "caption_en": "",
+      "images": ["data/media/sample-02.jpg", "data/media/sample-03.jpg", "data/media/sample-04.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE03/",
+      "shortcode": "SAMPLE03",
+      "date": "2024-08-21T08:05:00",
+      "caption_ar": "نقل المومياوات من التحرير إلى المتحف القومي للحضارة: الشوارع كانت مغلقة، والعربة الذهبية تتحرك ببطء محسوب.",
+      "caption_en": "The golden parade: the transfer of the royal mummies from Tahrir to the National Museum of Egyptian Civilisation.",
+      "images": ["data/media/sample-05.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE04/",
+      "shortcode": "SAMPLE04",
+      "date": "2024-06-09T17:30:00",
+      "caption_ar": "",
+      "caption_en": "Archive room, late afternoon. Boxes numbered by year, not by subject.",
+      "images": ["data/media/sample-06.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE05/",
+      "shortcode": "SAMPLE05",
+      "date": "2024-03-14T11:00:00",
+      "caption_ar": "تفاصيل من واجهة مبنى قديم في وسط البلد: حجر متآكل، لافتة قديمة، وظل النهار على الحافة.",
+      "caption_en": "",
+      "images": ["data/media/sample-07.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE06/",
+      "shortcode": "SAMPLE06",
+      "date": "2023-12-01T20:20:00",
+      "caption_ar": "ليلة في المتحف: القطع تحت الإضاءة الليلية تبدو مختلفة تمامًا عن النهار.",
+      "caption_en": "",
+      "images": ["data/media/sample-08.jpg", "data/media/sample-09.jpg"]
+    },
+    {
+      "permalink": "https://www.instagram.com/p/SAMPLE07/",
+      "shortcode": "SAMPLE07",
+      "date": "2023-09-27T09:45:00",
+      "caption_ar": "لوحة من مقبرة قديمة: الألوان الأصلية ما زالت ظاهرة في الأجزاء المحمية من الشمس.",
+      "caption_en": "",
+      "images": ["data/media/sample-10.jpg"]
+    },
+    {
+      "permalink": "",
+      "shortcode": "SAMPLE08",
+      "date": "2023-05-16T15:10:00",
+      "caption_ar": "من غير تاريخ محدد في التصدير: منشور قديم وصل بدون رابط أصلي، والصفحة بتتعامل معاه عادي.",
+      "caption_en": "",
+      "images": ["data/media/sample-03.jpg"]
+    }
+  ]
+}
