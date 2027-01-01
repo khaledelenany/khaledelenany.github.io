@@ -10,5 +10,8 @@
   "posts_caption_unverified": 17,
   "caption_matches_export": 1328,
   "image_files_saved": 7742,
-  "note": "capture stopped on an Instagram HTTP 429 at 20:03 and again at 21:15; nothing touched Instagram after 21:15"
+  "note": "capture stopped on Instagram HTTP 429 at 20:03, 21:15 and again on the first attempt at 00:22 on 2 Jan; nothing touched Instagram after 00:22. All images for the 1,371 captured posts are downloaded.",
+  "image_files_on_disk": 11367,
+  "image_files_expected": 10253,
+  "images_missing_for_captured_posts": 0
 }

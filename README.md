@@ -8,7 +8,7 @@ This branch holds a rescue copy of the work done on 1 January 2027 to rebuild th
 
 - Profile grid: 1,881 posts (tiles), captured to `state/grid_full.json` with position, shortcode, date and alt text.
 - Captured cleanly, signed in, one page at a time: **1,371 posts**.
-- Still to capture: **510 posts**. Instagram returned HTTP 429 at 20:03 and again at 21:15 on 1 Jan 2027; capture stopped there and Instagram was not touched again.
+- Still to capture: **510 posts**. Instagram returned HTTP 429 at 20:03 and 21:15 on 1 Jan 2027, and again on the first attempt at 00:22 on 2 Jan. Capture stopped each time and Instagram was left alone after that.
 - Photos captured: 10,091 across 1,209 photo posts. Video posts: 162, kept as cover image plus a link out to the post.
 
 ## What is in here
@@ -28,7 +28,7 @@ This branch holds a rescue copy of the work done on 1 January 2027 to rebuild th
 
 ## The images
 
-The 7,742 downloaded image files (677 MB, photos and video covers, named `<code>_NN.jpg` and `<code>_cover.jpg`) are **not** in this branch: too large for git. They were saved to the persistent workspace volume at `/workspace/ig/images/` on 1 Jan 2027, and copies live at `/downloads/igexport/capture/`.
+The image files for every captured post are all downloaded: 10,253 photos and covers (every job for the 1,371 posts, none missing), 11,367 files on disk in total including earlier captures, about 900 MB, named `<code>_NN.jpg` and `<code>_cover.jpg`. They are **not** in this branch: too large for git. `state/images-manifest.txt.gz` lists every file with its size so a restore can be checked. They were saved to the persistent workspace volume at `/workspace/ig/images/` on 1 Jan 2027, and copies live at `/downloads/igexport/capture/`.
 
 If those are gone, they can be re-fetched from the `items` and `cover` URLs in `capture_posts.json`, but those URLs are signed and expire. After they expire, the images have to be re-captured from the posts themselves.
 
