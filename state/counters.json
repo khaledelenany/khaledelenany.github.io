@@ -1,0 +1,14 @@
+{
+  "generated": "2027-01-01T21:35 EET",
+  "grid_tiles_total": 1881,
+  "captured_clean": 1371,
+  "still_to_capture": 510,
+  "photo_posts": 1209,
+  "photos": 10091,
+  "video_posts": 162,
+  "posts_without_caption": 26,
+  "posts_caption_unverified": 17,
+  "caption_matches_export": 1328,
+  "image_files_saved": 7742,
+  "note": "capture stopped on an Instagram HTTP 429 at 20:03 and again at 21:15; nothing touched Instagram after 21:15"
+}
