@@ -26,6 +26,15 @@ Conclusion: the account's second factor is refusing everything while still accep
 
 Once the account is healthy: probe ONE post page on config-c, then resume the 510-post capture at 6 seconds a page, stopping at the first 429.
 
+
+## Honours links: do not rebuild them from grid positions
+
+The decorations on the Honours page used to link to `post-NNNN.html`, where NNNN was the post's **ordinal position in the 1,881-tile grid**. That is wrong and will be wrong again: with only 1,371 posts built, every position above that count landed on a different post, so the 2020 Polish decoration pointed at a post about hotel health precautions and the 2025 Legion of Honour pointed at the Algerian culture minister and the Grand Egyptian Museum opening.
+
+On 2 Jan 2027, at Aya's instruction, those links were removed entirely - the three decorations that carried one now show only their name and year, with no link and no placeholder. The entries that never had a link keep their "no post in the archive covers this yet" line.
+
+When the capture is complete, do **not** re-enable them by position. Every post was captured from its own Instagram page and carries a permalink and shortcode that never move (`code` in `capture_posts.json`). Link each honour to its shortcode - `https://www.instagram.com/p/<code>/`, or a page keyed by the code - not to a count. Position-based links break every time a post is added, and a wrong honour link is exactly the silent, plausible-looking defect Aya has caught twice.
+
 ## What is in here
 
 | Path | What it is |
