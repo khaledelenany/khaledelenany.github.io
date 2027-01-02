@@ -230,13 +230,10 @@ def honours_html(L, en):
             name = eng if en else ar
             links = ''
             if pos:
-                if len(pos) == 1:
-                    ls = ['<a href="post-%04d.html">%s</a>' % (pos[0], 'Read the post' if en else 'اقرأ الخبر')]
-                else:
-                    ls = ['<a href="post-%04d.html">%s</a>' % (n, ('Read the post %s' if en else 'اقرأ الخبر %s')
-                          % (str(i + 1) if en else '١٢٣٤٥'[i]))
-                          for i, n in enumerate(pos)]
-                links = '<div class="hlinks">%s</div>' % ' · '.join(ls)
+                # Aya, 2 Jan 2027: no link and no placeholder on decorations that carry one.
+                # Their post numbers are positions in the full 1,881 grid and do not line up
+                # until the capture is complete, so linking now points at the wrong post.
+                links = ''
             else:
                 links = '<div class="hlinks none">%s</div>' % ('No post in the archive covers this yet.'
                                                                if en else 'لا يوجد خبر في الأرشيف يغطي هذا بعد.')
