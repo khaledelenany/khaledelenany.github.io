@@ -12,6 +12,20 @@ Rescue branch for the archive rebuild. **Not published.** GitHub Pages serves `m
 - Images: **all 10,253 files for the 1,371 captured posts are back on the workspace volume** at `/workspace/ig/images/`, verified against `state/images-manifest.txt.gz` (no missing, no size mismatch, no file under 1 KB). The previous run's volume was not reachable from the new task, so they were re-fetched from the signed URLs inside `capture_posts.json`.
 - **Signed image URLs expire 2027-01-05 23:38 EET (earliest) to 2027-01-06 08:01 EET (latest).** Any future run must re-download before then or re-capture from the posts.
 
+
+## Account state on 2 Jan 2027 (read before attempting any sign-in)
+
+Instagram will not let us capture. In order:
+
+- The signed-in session (config-c) returned HTTP 429 on every post page at 01:47, 03:53 and 05:53 - more than five hours, with only three requests in that time. A signed-out session loads the same post page fine, but that only proves anonymous requests work; Aya also sees a block on her own phone, so the limit is on the account.
+- A fresh sign-in (config-h) accepted the vault username and password and named the account correctly, then demanded two-step verification.
+- **Seven second-factor attempts were rejected**: five authenticator codes (`895515`, `953661`, `899171`, `727776`, `712463`) and two single-use backup codes (`53440377`, `47292126`). All were entered on the correct screen - the backup codes on the page headed "Enter a backup code", confirmed twice. Every one returned "Code is invalid" / "Please check the security code and try again".
+- Two of Aya's single-use backup codes were consumed. **Do not spend more.** Do not retry authenticator codes either.
+
+Conclusion: the account's second factor is refusing everything while still accepting the password, which points at a restricted or flagged account rather than at us. The fix is on Aya's side - opening Instagram on her own phone, clearing any "confirm it is you" check, and letting her sign in there. Do not attempt more codes, and do not try config-r (partner route, off-limits here).
+
+Once the account is healthy: probe ONE post page on config-c, then resume the 510-post capture at 6 seconds a page, stopping at the first 429.
+
 ## What is in here
 
 | Path | What it is |
